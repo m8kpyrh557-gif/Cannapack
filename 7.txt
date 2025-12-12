@@ -1,0 +1,11 @@
+# CannaPack — Design + Order Platform (Prototype)
+
+This repository contains a runnable Next.js prototype implementing the design + ordering workflow specified.
+
+## Quickstart
+
+1. Copy files into a new GitHub repo (or clone locally).
+2. Create `.env` from `.env.example`.
+3. Install:
+   ```bash
+   npm install

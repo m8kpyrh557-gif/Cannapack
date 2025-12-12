@@ -1,0 +1,46 @@
+import formidable from 'formidable';
+import fs from 'fs';
+import path from 'path';
+import prisma from '../../lib/prisma';
+
+export const config = {
+  api: {
+    bodyParser: false
+  }
+};
+
+const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads');
+
+async function saveFile(file) {
+  if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const data = fs.readFileSync(file.filepath);
+  const destFilename = `${Date.now()}-${file.originalFilename.replace(/\s+/g,'-')}`;
+  const dest = path.join(UPLOAD_DIR, destFilename);
+  fs.writeFileSync(dest, data);
+  return `/uploads/${destFilename}`;
+}
+
+export default async function handler(req, res) {
+  const form = formidable({ multiples: false });
+  form.parse(req, async (err, fields, files) => {
+    if (err) return res.status(500).json({ error: 'Upload error' });
+    const file = files.file;
+    if (!file) return res.status(400).json({ error: 'No file' });
+    const url = await saveFile(file);
+    if (fields.projectId) {
+      try {
+        await prisma.asset.create({
+          data: {
+            filename: file.originalFilename,
+            url,
+            type: file.mimetype || 'application/octet-stream',
+            projectId: parseInt(fields.projectId, 10)
+          }
+        });
+      } catch (e) {
+        console.error('DB error', e);
+      }
+    }
+    res.json({ url });
+  });
+}

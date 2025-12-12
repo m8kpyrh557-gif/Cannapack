@@ -1,0 +1,35 @@
+cannapack-app/
+├─ README.md
+├─ package.json
+├─ next.config.js
+├─ tailwind.config.js
+├─ postcss.config.js
+├─ .gitignore
+├─ prisma/
+│  └─ schema.prisma
+├─ .env.example
+├─ pages/
+│  ├─ _app.js
+│  ├─ index.js
+│  ├─ design.js
+│  └─ api/
+│     ├─ auth.js
+│     ├─ upload.js
+│     ├─ vendors.js
+│     ├─ cost.js
+│     └─ orders.js
+├─ lib/
+│  ├─ prisma.js
+│  └─ auth.js
+├─ components/
+│  ├─ Header.jsx
+│  ├─ Editor2D.jsx
+│  ├─ Preview3D.jsx
+│  └─ DesignSidebar.jsx
+├─ scripts/
+│  └─ seed.js
+├─ styles/
+│  └─ globals.css
+└─ public/
+   ├─ uploads/   (folder created at runtime)
+   └─ placeholder-bag.glb  (optional)

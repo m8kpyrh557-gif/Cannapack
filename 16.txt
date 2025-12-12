@@ -1,0 +1,15 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { vendorId, material = 'standard', finishes = [], quantity = 100 } = req.body;
+  const base = 0.5;
+  const materialMultiplier = material === 'eco' ? 1.4 : 1.0;
+  let finishMultiplier = 1.0;
+  if (Array.isArray(finishes)) {
+    if (finishes.includes('foil')) finishMultiplier += 0.25;
+    if (finishes.includes('laminate')) finishMultiplier += 0.12;
+  }
+  const qtyDiscount = quantity >= 10000 ? 0.6 : quantity >= 1000 ? 0.8 : quantity >= 500 ? 0.9 : 1.0;
+  const perUnit = parseFloat((base * materialMultiplier * finishMultiplier * qtyDiscount).toFixed(4));
+  const total = parseFloat((perUnit * quantity).toFixed(2));
+  res.json({ perUnit, total, quantity });
+}

@@ -1,0 +1,8 @@
+import prisma from '../../lib/prisma';
+
+export default async function handler(req, res) {
+  const { region } = req.query;
+  const where = region ? { region, enabled: true } : { enabled: true };
+  const vendors = await prisma.vendor.findMany({ where });
+  res.json(vendors);
+}

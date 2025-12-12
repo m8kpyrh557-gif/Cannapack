@@ -1,0 +1,25 @@
+const { PrismaClient } = require('@prisma/client');
+const bcrypt = require('bcryptjs');
+const prisma = new PrismaClient();
+
+async function main() {
+  await prisma.vendor.createMany({
+    data: [
+      { name: 'NY Packers', region: 'NY', leadDays: 14, priceBase: 0.5 },
+      { name: 'Cali Packs', region: 'CA', leadDays: 10, priceBase: 0.45 },
+      { name: 'Oregon Bags Co', region: 'OR', leadDays: 8, priceBase: 0.48 }
+    ],
+    skipDuplicates: true
+  });
+
+  const hash = await bcrypt.hash('password', 10);
+  await prisma.user.upsert({
+    where: { email: 'admin@cannapack.test' },
+    update: {},
+    create: { email: 'admin@cannapack.test', password: hash, name: 'Admin' }
+  });
+
+  console.log('Seeded.');
+}
+
+main().catch(e => { console.error(e); process.exit(1); }).finally(() => prisma.$disconnect());
